@@ -73,9 +73,8 @@ function orderMessage({ lines, sedeName, date, delivery, address, zone, customer
     const before = line.regularPrice ? ` (antes ${formatPrice(line.regularPrice * line.quantity)})` : "";
     return `• ${line.quantity} x ${line.name} (${line.size}): ${formatPrice(line.price * line.quantity)}${before}`;
   });
-  const subtotal = cartTotal(lines);
+  const total = formatPrice(cartTotal(lines));
   const savings = cartSavings(lines);
-  const shipping = delivery === "domicilio" && zone ? zone.price : 0;
   const deliveryLines =
     delivery === "recoger"
       ? [`Entrega: Recoger en tienda (${sedeName})`]
@@ -85,14 +84,11 @@ function orderMessage({ lines, sedeName, date, delivery, address, zone, customer
           `Dirección: ${address.trim()}`,
           `Sede que despacha: ${sedeName}`,
         ];
+  // El valor del domicilio lo confirma la sede: el total es solo de los productos.
   const totals =
-    shipping > 0
-      ? [
-          `Productos: ${formatPrice(subtotal)}`,
-          `Domicilio (${zone?.name}): ${formatPrice(shipping)}`,
-          `Total: ${formatPrice(subtotal + shipping)}`,
-        ]
-      : [`Total: ${formatPrice(subtotal)}`];
+    delivery === "domicilio"
+      ? [`Total sin domicilio: ${total}`, "Valor del domicilio: por confirmar"]
+      : [`Total: ${total}`];
   return [
     "Hola Celio mi Cielo! Quisiera hacer este pedido:",
     "",
@@ -150,10 +146,8 @@ export function CartDrawer() {
   const availableSedes = delivery === "recoger" ? sedes : sedes.filter((option) => option.delivers);
   const sede = availableSedes.find((option) => option.name === sedeName) ?? availableSedes[0];
   const zone = deliveryZones.find((option) => option.id === zoneId);
-  const subtotal = cartTotal(lines);
+  const total = cartTotal(lines);
   const savings = cartSavings(lines);
-  const shipping = delivery === "domicilio" && zone ? zone.price : 0;
-  const total = subtotal + shipping;
   const count = cartCount(lines);
   // El carrito solo tiene productos en el navegador, así que la fecha actual
   // nunca se lee durante el prerender del servidor.
@@ -366,14 +360,14 @@ export function CartDrawer() {
               {delivery === "domicilio" && (
                 <fieldset className="mt-8">
                   <legend className="font-display text-base text-leaf">¿En qué zona de Cali?</legend>
-                  <p className="mb-3 text-xs text-muted">El valor del domicilio depende de la zona.</p>
+                  <p className="mb-3 text-xs text-muted">La sede te confirma el valor del domicilio por WhatsApp.</p>
                   <div className="space-y-2">
                     {deliveryZones.map((option) => {
                       const selected = option.id === zoneId;
                       return (
                         <label
                           key={option.id}
-                          className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl px-4 py-3 transition-[background-color,box-shadow] duration-200 has-focus-visible:outline-2 has-focus-visible:outline-sage ${
+                          className={`flex cursor-pointer items-center rounded-2xl px-4 py-3 transition-[background-color,box-shadow] duration-200 has-focus-visible:outline-2 has-focus-visible:outline-sage ${
                             selected ? "bg-leaf text-white" : "bg-cream text-leaf ring-1 ring-leaf/15 hover:ring-leaf/40"
                           }`}
                         >
@@ -395,9 +389,6 @@ export function CartDrawer() {
                               {selected && <span className="h-2 w-2 rounded-full bg-white" />}
                             </span>
                             <span className="text-sm font-semibold">{option.name}</span>
-                          </span>
-                          <span className="text-sm font-semibold tabular-nums">
-                            {formatPrice(option.price)}
                           </span>
                         </label>
                       );
@@ -490,16 +481,10 @@ export function CartDrawer() {
 
             <footer className="border-t border-leaf/10 bg-cream px-6 pb-6 pt-4">
               {delivery === "domicilio" && (
-                <dl className="mb-2 space-y-1 text-sm text-muted">
-                  <div className="flex justify-between">
-                    <dt>Productos</dt>
-                    <dd className="tabular-nums">{formatPrice(subtotal)}</dd>
-                  </div>
-                  <div className="flex justify-between">
-                    <dt>Domicilio{zone ? ` · ${zone.name}` : ""}</dt>
-                    <dd className="tabular-nums">{zone ? formatPrice(zone.price) : "Elige la zona"}</dd>
-                  </div>
-                </dl>
+                <p className="mb-2 flex justify-between gap-3 text-sm text-muted">
+                  <span>Valor del domicilio</span>
+                  <span>Por confirmar</span>
+                </p>
               )}
               {savings > 0 && (
                 <p className="mb-2 flex justify-between text-sm font-semibold text-terciopelo">
@@ -508,12 +493,14 @@ export function CartDrawer() {
                 </p>
               )}
               <div className="flex items-baseline justify-between">
-                <span className="text-sm text-muted">Total</span>
+                <span className="text-sm text-muted">
+                  {delivery === "domicilio" ? "Total sin domicilio" : "Total"}
+                </span>
                 <span className="font-display text-2xl text-leaf tabular-nums">{formatPrice(total)}</span>
               </div>
               <p className="mt-1 min-h-4 text-xs text-muted" aria-live="polite">
                 {!zoneIsValid
-                  ? "Elige la zona para calcular el domicilio."
+                  ? "Elige la zona del domicilio."
                   : !dateIsValid
                   ? "Elige el día para enviar tu pedido."
                   : !addressIsValid

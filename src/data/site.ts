@@ -135,13 +135,16 @@ export const sedes: Sede[] = [
   },
 ];
 
-/** Tarifas de domicilio por zona de Cali, en pesos. */
-export type DeliveryZone = { id: string; name: string; price: number };
+/**
+ * Zonas de domicilio en Cali. Sin tarifas: no hay domiciliario fijo, así que la sede
+ * confirma el valor de cada domicilio por WhatsApp.
+ */
+export type DeliveryZone = { id: string; name: string };
 
 export const deliveryZones: DeliveryZone[] = [
-  { id: "sur", name: "Cali Sur", price: 10500 },
-  { id: "pance-oeste-centro", name: "Pance, Oeste o Centro", price: 13500 },
-  { id: "norte", name: "Cali Norte", price: 17500 },
+  { id: "sur", name: "Cali Sur" },
+  { id: "pance-oeste-centro", name: "Pance, Oeste o Centro" },
+  { id: "norte", name: "Cali Norte" },
 ];
 
 const defaultWhatsapp = "573108565822";
