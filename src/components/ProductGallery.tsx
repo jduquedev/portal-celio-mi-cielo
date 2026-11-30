@@ -9,7 +9,7 @@ type Photo = { src: string; alt: string; label: string };
 const ZOOM = 2.2;
 
 /**
- * Fotos de la página de una torta: la principal se puede cambiar con las miniaturas
+ * Fotos de la página de un producto: la principal se puede cambiar con las miniaturas
  * y, al tocarla, se abre un visor a pantalla completa. Dentro del visor, un clic (o
  * toque) acerca la foto y el cursor o el dedo recorren los detalles.
  */
@@ -66,7 +66,7 @@ export function ProductGallery({ photos }: { photos: Photo[] }) {
       </button>
 
       {photos.length > 1 && (
-        <div className="flex gap-3" role="group" aria-label="Fotos de la torta">
+        <div className="flex flex-wrap gap-3" role="group" aria-label="Fotos del producto">
           {photos.map((item, index) => (
             <button
               key={item.src}

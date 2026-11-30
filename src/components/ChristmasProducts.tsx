@@ -1,6 +1,5 @@
-import Image from "next/image";
-import { AddToCart } from "@/components/cart/AddToCart";
 import { Star, WaveLines } from "@/components/Ornaments";
+import { ProductCard } from "@/components/ProductCard";
 import type { CatalogProduct } from "@/data/site";
 
 type ChristmasProductsProps = {
@@ -14,7 +13,7 @@ type ChristmasProductsProps = {
  */
 export function ChristmasProducts({ products }: ChristmasProductsProps) {
   return (
-    <section id="navidad" aria-labelledby="navidad-title" className="relative scroll-mt-24 overflow-hidden bg-crema text-leaf">
+    <section id="navidad" aria-labelledby="navidad-title" className="relative scroll-mt-24 overflow-clip bg-crema text-leaf">
       <WaveLines phrase="sabores que conectan" className="pointer-events-none absolute -right-24 -top-16 hidden w-[34rem] opacity-70 md:block" />
       <WaveLines className="pointer-events-none absolute -bottom-20 -left-28 hidden w-[30rem] -scale-x-100 opacity-60 md:block" />
 
@@ -39,25 +38,7 @@ export function ChristmasProducts({ products }: ChristmasProductsProps) {
         */}
         <ul className="mt-16 flex flex-wrap justify-center gap-x-4 gap-y-16 sm:gap-x-10">
           {products.map((product) => (
-            <li
-              key={product.id}
-              className="flex w-[calc(50%-0.5rem)] flex-col sm:w-[calc(50%-1.25rem)] lg:w-[calc(33.333%-1.667rem)]"
-            >
-              {/* Misma proporción de las fotos (4:3) para mostrar el producto completo. */}
-              <div className="group relative aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-[0_24px_48px_-30px_rgba(52,68,63,0.5)]">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  sizes={product.imagePosition ? "(min-width: 1024px) 70vw, 130vw" : "(min-width: 1024px) 33vw, 50vw"}
-                  className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none ${product.imagePosition ?? ""}`}
-                />
-              </div>
-              <h3 className="mt-6 mb-3 flex-1 text-center font-display text-[15px] leading-snug sm:text-lg">
-                {product.name}
-              </h3>
-              <AddToCart product={product} tone="light" />
-            </li>
+            <ProductCard key={product.id} product={product} />
           ))}
         </ul>
       </div>

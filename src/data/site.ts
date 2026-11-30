@@ -131,17 +131,27 @@ export type CatalogProduct = {
   category: Category;
   note?: string;
   sizes: Size[];
-  /** Foto de una porción: aparece al pasar el cursor sobre la tarjeta. */
+  /**
+   * Segunda foto (una porción, otra vista…): aparece al pasar el cursor sobre la
+   * tarjeta. Sin ella, la foto solo hace un zoom suave.
+   */
   hoverImage?: string;
-  /** Si existe, el producto tiene su propia página en /tortas/[id]. */
+  /** Si existe, el producto tiene su propia página en /productos/[id]. */
   details?: ProductDetails;
 };
+
+/** Foto de la galería de un producto; `label` es el texto de su miniatura. */
+export type ProductPhoto = { src: string; alt: string; label: string };
 
 export type ProductDetails = {
   /** Párrafo principal de la página. */
   intro: string;
   /** Puntos cortos: qué lleva, textura, para cuántos, etc. */
   highlights: string[];
+  /** Pregunta del selector. Por defecto, "¿Qué tamaño quieres?". */
+  question?: string;
+  /** Fotos de la galería. Por defecto, la torta entera y su porción. */
+  photos?: ProductPhoto[];
 };
 
 const porcion = (price: number): Size => ({ label: "Porción", price });
@@ -319,11 +329,28 @@ export const products: CatalogProduct[] = [
   },
   // Navidad (catálogo de temporada). Las coronas, la Torta de Pastores y el Pan de
   // jamón agrupan su versión pequeña y la grande en un solo producto.
+  // Las explicaciones (intro) salen del catálogo del negocio, salvo la de la galleta
+  // de regalo, que no traía texto. TODO: confirmar con el negocio esa y el contenido
+  // de la casita y de las cajas, que se tomó de las fotos.
   {
     id: "corona-chocolate",
     name: "Corona Navideña de Chocolate",
     image: "/navidad/corona-chocolate.webp",
+    hoverImage: "/navidad/detalle/corona-chocolate-mini.webp",
     category: "navidad",
+    details: {
+      intro:
+        "Nuestra clásica torta de chocolate, decorada con ganache de chocolate semiamarga, equilibrada e irresistible.",
+      highlights: [
+        "Torta de chocolate con ganache de chocolate semiamarga",
+        "Grande: 6-8 porciones, en caja especial de Navidad",
+        "Mini: una porción, en caja especial porción",
+      ],
+      photos: [
+        { src: "/navidad/corona-chocolate.webp", alt: "Corona navideña de chocolate grande", label: "Grande" },
+        { src: "/navidad/detalle/corona-chocolate-mini.webp", alt: "Corona navideña de chocolate mini en su caja", label: "Mini" },
+      ],
+    },
     note: "Torta de chocolate decorada con ganache de chocolate semiamargo",
     sizes: [
       { label: "Mini", detail: "Porción", price: 11500 },
@@ -334,7 +361,21 @@ export const products: CatalogProduct[] = [
     id: "corona-red-velvet",
     name: "Corona Navideña Red Velvet",
     image: "/navidad/corona-red-velvet.webp",
+    hoverImage: "/navidad/detalle/corona-red-velvet-mini.webp",
     category: "navidad",
+    details: {
+      intro:
+        "Nuestra suave torta red velvet, coronada con frosting de queso crema. El equilibrio perfecto entre dulzura y tradición navideña.",
+      highlights: [
+        "Torta red velvet con frosting de queso crema",
+        "Grande: 6-8 porciones, en caja especial de Navidad",
+        "Mini: una porción, en caja especial porción",
+      ],
+      photos: [
+        { src: "/navidad/corona-red-velvet.webp", alt: "Corona navideña red velvet grande", label: "Grande" },
+        { src: "/navidad/detalle/corona-red-velvet-mini.webp", alt: "Corona navideña red velvet mini en su caja", label: "Mini" },
+      ],
+    },
     note: "Torta red velvet coronada con frosting de queso crema",
     sizes: [
       { label: "Mini", detail: "Porción", price: 11500 },
@@ -345,7 +386,20 @@ export const products: CatalogProduct[] = [
     id: "torta-de-pastores",
     name: "Torta de Pastores",
     image: "/navidad/torta-de-pastores.webp",
+    hoverImage: "/navidad/detalle/torta-de-pastores-personal.webp",
     category: "navidad",
+    details: {
+      intro:
+        "Una tradición que vuelve a nuestra mesa para celebrar.",
+      highlights: [
+        "Corona: 6-8 porciones, en caja especial de Navidad",
+        "Personal: el tamaño perfecto para ti o para regalar",
+      ],
+      photos: [
+        { src: "/navidad/torta-de-pastores.webp", alt: "Torta de Pastores en forma de corona junto a su caja", label: "Corona" },
+        { src: "/navidad/detalle/torta-de-pastores-personal.webp", alt: "Dos tortas de Pastores de tamaño personal", label: "Personal" },
+      ],
+    },
     sizes: [
       { label: "Personal", price: 14200 },
       { label: "Corona", detail: "6-8 porciones", price: 57800 },
@@ -355,7 +409,21 @@ export const products: CatalogProduct[] = [
     id: "tiramisu-consciente",
     name: "Tiramisú Consciente",
     image: "/navidad/tiramisu-consciente.webp",
+    hoverImage: "/navidad/detalle/tiramisu-consciente-arriba.webp",
     category: "navidad",
+    details: {
+      intro:
+        "Nuestro tiramisú en una versión irresistible, endulzado con alulosa y elaborado con harina de almendras y arroz.",
+      highlights: [
+        "Endulzado con alulosa",
+        "Elaborado con harina de almendras y arroz",
+        "Entero: 10-16 porciones",
+      ],
+      photos: [
+        { src: "/navidad/tiramisu-consciente.webp", alt: "Tiramisú Consciente con un árbol de Navidad dibujado en cacao", label: "Entero" },
+        { src: "/navidad/detalle/tiramisu-consciente-arriba.webp", alt: "Tiramisú Consciente visto desde arriba", label: "Desde arriba" },
+      ],
+    },
     note: "Endulzado con alulosa y hecho con harina de almendras y arroz",
     sizes: [tortaEntera(108500)],
   },
@@ -363,14 +431,42 @@ export const products: CatalogProduct[] = [
     id: "pan-de-jamon",
     name: "Pan de jamón",
     image: "/navidad/pan-de-jamon.webp",
+    hoverImage: "/navidad/detalle/pan-de-jamon-arriba.webp",
     category: "navidad",
+    details: {
+      intro:
+        "Un clásico navideño venezolano, preparado para llenar la mesa de sabor.",
+      highlights: [
+        "Entero, para compartir en la mesa",
+        "Por rollo, para darte el gusto",
+      ],
+      question: "¿Cómo lo quieres?",
+      photos: [
+        { src: "/navidad/pan-de-jamon.webp", alt: "Pan de jamón cortado en rollos sobre una tabla", label: "Entero" },
+        { src: "/navidad/detalle/pan-de-jamon-arriba.webp", alt: "Pan de jamón y sus rollos vistos desde arriba", label: "Desde arriba" },
+      ],
+    },
     sizes: [unit("Rollo", 7200), unit("Entero", 47500)],
   },
   {
     id: "casita-de-jengibre",
     name: "Casita de jengibre para decorar",
     image: "/navidad/casita-de-jengibre.webp",
+    hoverImage: "/navidad/detalle/casita-de-jengibre-armada.webp",
     category: "navidad",
+    details: {
+      intro:
+        "Una dulce tradición navideña para decorar, compartir y crear recuerdos inolvidables.",
+      highlights: [
+        "Es un kit para armar y decorar en casa",
+        "Piezas de galleta para armar la casita y galletas pequeñas para decorar",
+        "Mangas, masmelos y grageas para decorarla",
+      ],
+      photos: [
+        { src: "/navidad/casita-de-jengibre.webp", alt: "Kit de la casita de jengibre con sus piezas y decoraciones", label: "El kit" },
+        { src: "/navidad/detalle/casita-de-jengibre-armada.webp", alt: "Casita de jengibre armada y decorada", label: "Decorada" },
+      ],
+    },
     sizes: [unit("Kit", 75000)],
   },
   {
@@ -378,6 +474,19 @@ export const products: CatalogProduct[] = [
     name: "Galleta de regalo con tarjeta",
     image: "/navidad/galleta-de-regalo.webp",
     category: "navidad",
+    details: {
+      intro:
+        "Un detalle listo para regalar: una galleta empacada con moño y tarjeta de Feliz Navidad para dedicar.",
+      highlights: [
+        "Escoge el sabor: con grageas o red velvet",
+        "La tarjeta trae espacio para escribir Para y De",
+        "El precio es por una galleta",
+      ],
+      question: "¿Qué sabor quieres?",
+      photos: [
+        { src: "/navidad/galleta-de-regalo.webp", alt: "Galletas de regalo de grageas y red velvet con su tarjeta", label: "Los dos sabores" },
+      ],
+    },
     note: "Empacada con moño y tarjeta de Feliz Navidad (Para / De)",
     // Mismo precio en los dos sabores: el selector sirve para escoger el sabor.
     sizes: [unit("Grageas", 6500), unit("Red Velvet", 6500)],
@@ -387,13 +496,37 @@ export const products: CatalogProduct[] = [
     name: "Caja Navidad Mini",
     image: "/navidad/caja-navidad-mini.webp",
     category: "navidad",
-    sizes: [{ label: "Caja", detail: "4 galletas y brownie", price: 15000 }],
+    details: {
+      intro:
+        "El detalle perfecto.",
+      highlights: [
+        "1 galleta red velvet, 1 galleta con grageas y 1 polvorosa",
+        "1 brownie",
+        "Viene en caja especial porción",
+      ],
+      photos: [
+        { src: "/navidad/caja-navidad-mini.webp", alt: "Caja Navidad Mini abierta", label: "La caja" },
+      ],
+    },
+    sizes: [{ label: "Caja", detail: "3 galletas y 1 brownie", price: 15000 }],
   },
   {
     id: "caja-navidad-mediana",
     name: "Caja Navidad Mediana",
     image: "/navidad/caja-navidad-mediana.webp",
     category: "navidad",
+    details: {
+      intro:
+        "Una selección de nuestros favoritos, perfectos para regalar, sorprender y endulzar.",
+      highlights: [
+        "2 galletas con grageas y 2 galletas red velvet",
+        "1 alfajor en forma de árbol, 2 brownies y 3 polvorosas",
+        "Viene en caja especial mediana",
+      ],
+      photos: [
+        { src: "/navidad/caja-navidad-mediana.webp", alt: "Caja Navidad Mediana abierta", label: "La caja" },
+      ],
+    },
     sizes: [{ label: "Caja", detail: "Galletas surtidas y brownies", price: 27600 }],
   },
   {
@@ -401,6 +534,19 @@ export const products: CatalogProduct[] = [
     name: "Caja Celio Especial",
     image: "/navidad/caja-celio-especial.webp",
     category: "navidad",
+    details: {
+      intro:
+        "Una selección de nuestros favoritos, perfectos para regalar, sorprender y endulzar.",
+      highlights: [
+        "4 brownies y 2 alfajores, uno en forma de estrella y otro de árbol",
+        "3 galletas con chips de chocolate y 2 galletas red velvet",
+        "Viene en caja especial mediana",
+      ],
+      photos: [
+        { src: "/navidad/caja-celio-especial.webp", alt: "Caja Celio Especial abierta", label: "La caja" },
+        { src: "/navidad/detalle/caja-celio-especial-cerca.webp", alt: "Brownies, alfajores y galletas de la Caja Celio Especial", label: "Más cerca" },
+      ],
+    },
     sizes: [{ label: "Caja", detail: "Brownies, alfajores y galletas", price: 33000 }],
   },
   {
@@ -408,6 +554,20 @@ export const products: CatalogProduct[] = [
     name: "Caja Navidad Grande",
     image: "/navidad/caja-navidad-grande.webp",
     category: "navidad",
+    details: {
+      intro:
+        "Una selección de nuestros favoritos, perfectos para regalar, sorprender y endulzar.",
+      highlights: [
+        "2 galletas con chips de chocolate, 2 galletas red velvet y 4 polvorosas",
+        "2 alfajores, uno en forma de árbol y otro de estrella, y 1 brownie grande",
+        "Viene en caja especial de Navidad",
+      ],
+      photos: [
+        { src: "/navidad/caja-navidad-grande.webp", alt: "Caja Navidad Grande abierta", label: "La caja" },
+        { src: "/navidad/detalle/caja-navidad-grande-cerca.webp", alt: "Galletas, alfajores y brownie de la Caja Navidad Grande", label: "Más cerca" },
+        { src: "/navidad/detalle/caja-navidad-grande-empaque.webp", alt: "Caja Navidad Grande cerrada con su moño dorado", label: "Empaque" },
+      ],
+    },
     sizes: [{ label: "Caja", detail: "Nuestra selección completa", price: 47900 }],
   },
 ];
