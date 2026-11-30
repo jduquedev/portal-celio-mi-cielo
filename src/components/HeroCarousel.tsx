@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { type CSSProperties, useEffect, useState, useSyncExternalStore } from "react";
 import type { HeroSlide as Slide } from "@/data/site";
 
@@ -130,6 +131,21 @@ export function HeroCarousel({ slides, festive = false, className, onSlideChange
           </div>
         );
       })}
+
+      {/*
+        Toda la foto lleva a la página de su producto. Es un solo enlace, siempre el de
+        la foto activa, por encima de las fotos y por debajo de los controles. Para
+        teclado y lectores de pantalla ya están los enlaces del texto del hero.
+      */}
+      {slides[index].product.details && (
+        <Link
+          href={`/productos/${slides[index].product.id}`}
+          prefetch
+          tabIndex={-1}
+          aria-hidden="true"
+          className="absolute inset-0"
+        />
+      )}
 
       {slides.length > 1 && (
         <div

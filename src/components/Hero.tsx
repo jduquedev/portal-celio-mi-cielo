@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { type CSSProperties, useState } from "react";
 import { AddToCart } from "@/components/cart/AddToCart";
 import { HeroCarousel } from "@/components/HeroCarousel";
@@ -45,6 +46,8 @@ export function Hero({ feature, festive = false }: HeroProps) {
   // de su producto.
   const [current, setCurrent] = useState(0);
   const slide = feature.slides[current] ?? feature.slides[0];
+  // La foto, el nombre y "Ver detalles" llevan a la página del producto, si tiene.
+  const productHref = slide.product.details ? `/productos/${slide.product.id}` : undefined;
 
   return (
     <section
@@ -87,12 +90,33 @@ export function Hero({ feature, festive = false }: HeroProps) {
           */}
           <div key={slide.product.id} className="hero-text-in">
             <h1 className="mt-5 min-h-[2.04em] font-display text-[2.75rem] leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
-              {slide.title}
+              {productHref ? (
+                <Link
+                  href={productHref}
+                  className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  {slide.title}
+                </Link>
+              ) : (
+                slide.title
+              )}
             </h1>
             <p className={`mt-6 min-h-21 text-base leading-7 ${theme.description}`}>{slide.description}</p>
+            {productHref && (
+              <Link
+                href={productHref}
+                aria-label={`Ver detalles de ${slide.product.name}`}
+                className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Ver detalles
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="h-4 w-4">
+                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+            )}
 
             <div
-              className={`mt-8 max-w-sm rounded-3xl p-5 ring-1 transition-[background-color] duration-[1400ms] ${
+              className={`mt-4 max-w-sm rounded-3xl p-5 ring-1 transition-[background-color] duration-[1400ms] ${
                 festive ? "" : "backdrop-blur-md"
               } ${theme.box}`}
               style={
