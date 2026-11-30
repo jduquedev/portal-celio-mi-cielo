@@ -6,6 +6,7 @@ import { HowToOrder } from "@/components/HowToOrder";
 import { Products } from "@/components/Products";
 import { Rappi } from "@/components/Rappi";
 import { Sedes } from "@/components/Sedes";
+import { Social } from "@/components/Social";
 import { Values } from "@/components/Values";
 import {
   favorites,
@@ -35,6 +36,7 @@ export default function Home() {
       <Corporate />
       <Values />
       <Sedes />
+      <Social />
     </>
   );
 }

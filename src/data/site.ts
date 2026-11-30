@@ -15,11 +15,40 @@ export const logos = {
 
 export const logoUrl = logos.blanco;
 
-export const social = {
-  instagram: "https://www.instagram.com/celiomicieloreposteria/",
-  tiktok: "https://www.tiktok.com/@celiomicielo",
-  facebook: "https://www.facebook.com/celiomicieloreposteria/",
+export type SocialLink = {
+  id: "instagram" | "tiktok" | "facebook";
+  name: string;
+  /** Usuario o página, tal como aparece en el enlace. */
+  handle: string;
+  /** Texto de la acción en la tarjeta de la sección de redes. */
+  cta: string;
+  href: string;
 };
+
+/** Redes sociales: se muestran en la sección "Síguenos en redes" y en el pie de página. */
+export const socialLinks: SocialLink[] = [
+  {
+    id: "instagram",
+    name: "Instagram",
+    handle: "@celiomicieloreposteria",
+    cta: "Ver Instagram",
+    href: "https://www.instagram.com/celiomicieloreposteria/",
+  },
+  {
+    id: "tiktok",
+    name: "TikTok",
+    handle: "@celiomicielo",
+    cta: "Ver TikTok",
+    href: "https://www.tiktok.com/@celiomicielo",
+  },
+  {
+    id: "facebook",
+    name: "Facebook",
+    handle: "celiomicieloreposteria",
+    cta: "Ver Facebook",
+    href: "https://www.facebook.com/celiomicieloreposteria/",
+  },
+];
 
 export type Sede = {
   name: string;
@@ -473,6 +502,7 @@ export const products: CatalogProduct[] = [
     id: "galleta-de-regalo",
     name: "Galleta de regalo con tarjeta",
     image: "/navidad/galleta-de-regalo.webp",
+    hoverImage: "/navidad/detalle/galleta-de-regalo-angulo.webp",
     category: "navidad",
     details: {
       intro:
@@ -485,6 +515,7 @@ export const products: CatalogProduct[] = [
       question: "¿Qué sabor quieres?",
       photos: [
         { src: "/navidad/galleta-de-regalo.webp", alt: "Galletas de regalo de grageas y red velvet con su tarjeta", label: "Los dos sabores" },
+        { src: "/navidad/detalle/galleta-de-regalo-angulo.webp", alt: "Galletas de regalo de grageas y red velvet vistas desde otro ángulo", label: "Otro ángulo" },
       ],
     },
     note: "Empacada con moño y tarjeta de Feliz Navidad (Para / De)",
@@ -495,6 +526,7 @@ export const products: CatalogProduct[] = [
     id: "caja-navidad-mini",
     name: "Caja Navidad Mini",
     image: "/navidad/caja-navidad-mini.webp",
+    hoverImage: "/navidad/detalle/caja-navidad-mini-arriba.webp",
     category: "navidad",
     details: {
       intro:
@@ -506,6 +538,7 @@ export const products: CatalogProduct[] = [
       ],
       photos: [
         { src: "/navidad/caja-navidad-mini.webp", alt: "Caja Navidad Mini abierta", label: "La caja" },
+        { src: "/navidad/detalle/caja-navidad-mini-arriba.webp", alt: "Caja Navidad Mini vista desde arriba", label: "Desde arriba" },
       ],
     },
     sizes: [{ label: "Caja", detail: "3 galletas y 1 brownie", price: 15000 }],
@@ -514,6 +547,7 @@ export const products: CatalogProduct[] = [
     id: "caja-navidad-mediana",
     name: "Caja Navidad Mediana",
     image: "/navidad/caja-navidad-mediana.webp",
+    hoverImage: "/navidad/detalle/caja-navidad-mediana-angulo.webp",
     category: "navidad",
     details: {
       intro:
@@ -525,6 +559,7 @@ export const products: CatalogProduct[] = [
       ],
       photos: [
         { src: "/navidad/caja-navidad-mediana.webp", alt: "Caja Navidad Mediana abierta", label: "La caja" },
+        { src: "/navidad/detalle/caja-navidad-mediana-angulo.webp", alt: "Caja Navidad Mediana vista desde otro ángulo", label: "Otro ángulo" },
       ],
     },
     sizes: [{ label: "Caja", detail: "Galletas surtidas y brownies", price: 27600 }],
@@ -533,6 +568,7 @@ export const products: CatalogProduct[] = [
     id: "caja-celio-especial",
     name: "Caja Celio Especial",
     image: "/navidad/caja-celio-especial.webp",
+    hoverImage: "/navidad/detalle/caja-celio-especial-cerca.webp",
     category: "navidad",
     details: {
       intro:
@@ -553,6 +589,7 @@ export const products: CatalogProduct[] = [
     id: "caja-navidad-grande",
     name: "Caja Navidad Grande",
     image: "/navidad/caja-navidad-grande.webp",
+    hoverImage: "/navidad/detalle/caja-navidad-grande-cerca.webp",
     category: "navidad",
     details: {
       intro:

@@ -1,9 +1,7 @@
 import Image from "next/image";
 import { FlowerBadge } from "@/components/Ornaments";
-import { logoUrl, social } from "@/data/site";
-
-const external = { target: "_blank", rel: "noopener noreferrer" };
-const linkClass = "transition-colors hover:text-lavender";
+import { SocialIcon } from "@/components/SocialIcon";
+import { logoUrl, socialLinks } from "@/data/site";
 
 export function Footer() {
   return (
@@ -14,22 +12,20 @@ export function Footer() {
           <Image src={logoUrl} alt="Celio Mi Cielo Repostería" width={112} height={56} />
         </div>
         <p className="text-sm text-cream/70">Domicilios y atención a empresas</p>
-        <ul className="flex gap-6 text-sm text-cream/80">
-          <li>
-            <a href={social.instagram} {...external} className={linkClass}>
-              Instagram
-            </a>
-          </li>
-          <li>
-            <a href={social.tiktok} {...external} className={linkClass}>
-              TikTok
-            </a>
-          </li>
-          <li>
-            <a href={social.facebook} {...external} className={linkClass}>
-              Facebook
-            </a>
-          </li>
+        <ul className="flex flex-wrap gap-2 text-sm font-semibold">
+          {socialLinks.map((link) => (
+            <li key={link.id}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 transition-colors hover:bg-lavender hover:text-leaf-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
+              >
+                <SocialIcon id={link.id} className="h-5 w-5" />
+                {link.name}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
       <p className="border-t border-cream/10 px-4 py-5 text-center text-xs text-cream/50">
