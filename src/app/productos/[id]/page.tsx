@@ -9,6 +9,8 @@ import {
   type CatalogProduct,
   type ProductPhoto,
   christmasSeason,
+  discountPercent,
+  finalPrice,
   findProduct,
   formatPrice,
   products,
@@ -82,10 +84,11 @@ async function ProductContent({ params }: Pick<PageProps<"/productos/[id]">, "pa
 
   const { details, sizes } = product;
   const christmas = product.category === "navidad";
-  const prices = sizes.map((size) => size.price);
-  const from = Math.min(...prices);
+  const cheapest = sizes.reduce((a, b) => (b.price < a.price ? b : a));
+  const from = finalPrice(product, cheapest);
   // "Desde" solo cuando el precio cambia según la opción.
-  const priceVaries = Math.max(...prices) > from;
+  const priceVaries = sizes.some((size) => size.price > cheapest.price);
+  const discount = discountPercent(product);
 
   return (
     <div className="bg-cream">
@@ -102,7 +105,7 @@ async function ProductContent({ params }: Pick<PageProps<"/productos/[id]">, "pa
 
         <div className="mt-8 grid gap-10 md:grid-cols-[1.15fr_1fr] md:items-start md:gap-14">
           {/* Fotos del producto, con visor para verlas de cerca. */}
-          <ProductGallery key={product.id} photos={galleryPhotos(product)} />
+          <ProductGallery key={product.id} photos={galleryPhotos(product)} discount={discount} />
 
           {/* Información y compra. */}
           <div className="md:sticky md:top-28">
@@ -117,7 +120,18 @@ async function ProductContent({ params }: Pick<PageProps<"/productos/[id]">, "pa
             <h1 className="mt-4 font-display text-4xl leading-tight text-leaf sm:text-5xl">{product.name}</h1>
             <p className="mt-2 text-sm text-muted">
               {priceVaries && "Desde "}
-              {formatPrice(from)}
+              {discount > 0 && (
+                <>
+                  <del>
+                    <span className="sr-only">Precio anterior: </span>
+                    {formatPrice(cheapest.price)}
+                  </del>{" "}
+                </>
+              )}
+              <span className={discount > 0 ? "text-base font-semibold text-terciopelo" : undefined}>
+                {discount > 0 && <span className="sr-only">Precio con descuento: </span>}
+                {formatPrice(from)}
+              </span>
             </p>
             <p className="mt-6 text-base leading-7 text-ink">{details.intro}</p>
 

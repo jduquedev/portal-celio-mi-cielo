@@ -1,11 +1,14 @@
 import { useSyncExternalStore } from "react";
-import type { CatalogProduct, Size } from "@/data/site";
+import { type CatalogProduct, type Size, finalPrice, findProduct } from "@/data/site";
 
 export type CartLine = {
   id: string;
   name: string;
   size: string;
+  /** Precio por unidad que paga el cliente, con descuento si lo hay. */
   price: number;
+  /** Precio por unidad sin descuento. Solo existe si el producto está en promoción. */
+  regularPrice?: number;
   quantity: number;
   image?: string;
 };
@@ -42,12 +45,28 @@ function isCartLine(value: unknown): value is CartLine {
   );
 }
 
+function linePrices(product: CatalogProduct, size: Size) {
+  const price = finalPrice(product, size);
+  return { price, regularPrice: price < size.price ? size.price : undefined };
+}
+
+/**
+ * Un carrito guardado puede tener precios viejos (de antes o de después de una
+ * promoción): se actualiza con los del catálogo.
+ */
+function refreshPrices(line: CartLine): CartLine {
+  const product = findProduct(line.id.split(":")[0]);
+  const size = product?.sizes.find((option) => option.label === line.size);
+  if (!product || !size) return { ...line, regularPrice: undefined };
+  return { ...line, ...linePrices(product, size) };
+}
+
 function hydrate() {
   if (hydrated || typeof window === "undefined") return;
   hydrated = true;
   try {
     const stored: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]");
-    if (Array.isArray(stored)) state = { ...state, lines: stored.filter(isCartLine) };
+    if (Array.isArray(stored)) state = { ...state, lines: stored.filter(isCartLine).map(refreshPrices) };
   } catch {
     // Almacenamiento no disponible o corrupto: se empieza con el carrito vacío.
   }
@@ -91,7 +110,7 @@ export function addToCart(product: CatalogProduct, size: Size, quantity = 1) {
           id,
           name: product.name,
           size: size.label,
-          price: size.price,
+          ...linePrices(product, size),
           quantity,
           image: product.image,
         },
@@ -137,4 +156,9 @@ export function cartCount(lines: CartLine[]) {
 
 export function cartTotal(lines: CartLine[]) {
   return lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
+}
+
+/** Lo que se ahorra el cliente por los descuentos. */
+export function cartSavings(lines: CartLine[]) {
+  return lines.reduce((sum, line) => sum + ((line.regularPrice ?? line.price) - line.price) * line.quantity, 0);
 }

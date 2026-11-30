@@ -14,6 +14,7 @@ import {
 import {
   type CartLine,
   cartCount,
+  cartSavings,
   cartTotal,
   changeQuantity,
   clearCart,
@@ -68,11 +69,12 @@ type OrderDetails = {
 };
 
 function orderMessage({ lines, sedeName, date, delivery, address, zone, customer }: OrderDetails) {
-  const items = lines.map(
-    (line) =>
-      `• ${line.quantity} x ${line.name} (${line.size}): ${formatPrice(line.price * line.quantity)}`,
-  );
+  const items = lines.map((line) => {
+    const before = line.regularPrice ? ` (antes ${formatPrice(line.regularPrice * line.quantity)})` : "";
+    return `• ${line.quantity} x ${line.name} (${line.size}): ${formatPrice(line.price * line.quantity)}${before}`;
+  });
   const subtotal = cartTotal(lines);
+  const savings = cartSavings(lines);
   const shipping = delivery === "domicilio" && zone ? zone.price : 0;
   const deliveryLines =
     delivery === "recoger"
@@ -101,6 +103,8 @@ function orderMessage({ lines, sedeName, date, delivery, address, zone, customer
     "",
     ...items,
     "",
+    // Los precios de arriba ya traen el descuento: esta línea no se vuelve a restar.
+    ...(savings > 0 ? [`Descuento de Navidad ya aplicado: ahorro de ${formatPrice(savings)}`] : []),
     ...totals,
   ].join("\n");
 }
@@ -147,6 +151,7 @@ export function CartDrawer() {
   const sede = availableSedes.find((option) => option.name === sedeName) ?? availableSedes[0];
   const zone = deliveryZones.find((option) => option.id === zoneId);
   const subtotal = cartTotal(lines);
+  const savings = cartSavings(lines);
   const shipping = delivery === "domicilio" && zone ? zone.price : 0;
   const total = subtotal + shipping;
   const count = cartCount(lines);
@@ -244,8 +249,17 @@ export function CartDrawer() {
                           <p className="font-display text-sm leading-snug text-leaf">{line.name}</p>
                           <p className="text-xs text-muted">{line.size}</p>
                         </div>
-                        <p className="shrink-0 text-sm font-semibold text-leaf">
-                          {formatPrice(line.price * line.quantity)}
+                        <p className="shrink-0 text-right text-sm font-semibold text-leaf tabular-nums">
+                          {line.regularPrice && (
+                            <del className="block text-xs font-normal text-muted">
+                              <span className="sr-only">Precio anterior: </span>
+                              {formatPrice(line.regularPrice * line.quantity)}
+                            </del>
+                          )}
+                          <span className={line.regularPrice ? "text-terciopelo" : undefined}>
+                            {line.regularPrice && <span className="sr-only">Precio con descuento: </span>}
+                            {formatPrice(line.price * line.quantity)}
+                          </span>
                         </p>
                       </div>
                       <div className="flex items-center justify-between">
@@ -486,6 +500,12 @@ export function CartDrawer() {
                     <dd className="tabular-nums">{zone ? formatPrice(zone.price) : "Elige la zona"}</dd>
                   </div>
                 </dl>
+              )}
+              {savings > 0 && (
+                <p className="mb-2 flex justify-between text-sm font-semibold text-terciopelo">
+                  <span>Te ahorras</span>
+                  <span className="tabular-nums">{formatPrice(savings)}</span>
+                </p>
               )}
               <div className="flex items-baseline justify-between">
                 <span className="text-sm text-muted">Total</span>

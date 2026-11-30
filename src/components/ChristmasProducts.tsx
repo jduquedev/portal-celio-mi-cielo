@@ -1,6 +1,6 @@
 import { Star, WaveLines } from "@/components/Ornaments";
 import { ProductCard } from "@/components/ProductCard";
-import type { CatalogProduct } from "@/data/site";
+import { type CatalogProduct, christmasDiscount } from "@/data/site";
 
 type ChristmasProductsProps = {
   products: CatalogProduct[];
@@ -30,6 +30,11 @@ export function ChristmasProducts({ products }: ChristmasProductsProps) {
           <p className="mt-4 text-base text-leaf-deep/80">
             Los sabores de diciembre, listos para compartir en familia.
           </p>
+          {christmasDiscount > 0 && (
+            <p className="mt-6 inline-block text-balance rounded-3xl bg-terciopelo px-6 py-3 font-display text-lg leading-snug text-white sm:text-xl">
+              {christmasDiscount} % de descuento en todo el catálogo de Navidad
+            </p>
+          )}
         </div>
 
         {/*

@@ -4,6 +4,13 @@ const uploads = "https://celiomicieloreposteria.com/wp-content/uploads";
 export const christmasSeason = true;
 
 /**
+ * Descuento en todo el catálogo de Navidad, en porcentaje. Los precios de los
+ * productos son los normales, sin descuento. Con 0 se quita la promoción de toda la
+ * página. No tiene fecha de fin: hay que cambiarlo y publicar.
+ */
+export const christmasDiscount: number = 10;
+
+/**
  * Logo horizontal en los colores del manual de marca (pág. 11): blanco sobre lila o
  * colores oscuros, lila sobre blanco y verde oscuro sobre fondos claros como el crema.
  */
@@ -182,6 +189,16 @@ export type ProductDetails = {
   /** Fotos de la galería. Por defecto, la torta entera y su porción. */
   photos?: ProductPhoto[];
 };
+
+/** Porcentaje de descuento que tiene hoy un producto (0 si no tiene). */
+export function discountPercent(product: CatalogProduct) {
+  return christmasSeason && product.category === "navidad" ? christmasDiscount : 0;
+}
+
+/** Precio que paga el cliente, con el descuento ya aplicado. */
+export function finalPrice(product: CatalogProduct, size: Size) {
+  return Math.round((size.price * (100 - discountPercent(product))) / 100);
+}
 
 const porcion = (price: number): Size => ({ label: "Porción", price });
 const pequena = (price: number): Size => ({ label: "Pequeña", detail: "2-4 porciones", price });

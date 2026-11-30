@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { DiscountBadge } from "@/components/DiscountBadge";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 
 type Photo = { src: string; alt: string; label: string };
@@ -13,7 +14,7 @@ const ZOOM = 2.2;
  * y, al tocarla, se abre un visor a pantalla completa. Dentro del visor, un clic (o
  * toque) acerca la foto y el cursor o el dedo recorren los detalles.
  */
-export function ProductGallery({ photos }: { photos: Photo[] }) {
+export function ProductGallery({ photos, discount = 0 }: { photos: Photo[]; discount?: number }) {
   const [current, setCurrent] = useState(0);
   const [open, setOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
@@ -59,6 +60,7 @@ export function ProductGallery({ photos }: { photos: Photo[] }) {
           sizes="(min-width: 768px) 55vw, 100vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
         />
+        <DiscountBadge percent={discount} className="absolute right-4 top-4" />
         <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 text-xs font-semibold text-leaf shadow-sm backdrop-blur-sm">
           <MagnifierIcon />
           Ver de cerca

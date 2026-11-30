@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AddToCart } from "@/components/cart/AddToCart";
-import type { CatalogProduct } from "@/data/site";
+import { DiscountBadge } from "@/components/DiscountBadge";
+import { type CatalogProduct, discountPercent } from "@/data/site";
 
 /** Foto y nombre: enlazan a la página del producto si tiene detalles. */
 function ProductLink({ product, children }: { product: CatalogProduct; children: ReactNode }) {
@@ -46,6 +47,7 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
               className="object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
             />
           )}
+          <DiscountBadge percent={discountPercent(product)} className="absolute right-2 top-2 sm:right-4 sm:top-4" />
         </div>
         <h3 className="mt-6 mb-1 text-center font-display text-[15px] leading-snug text-leaf sm:text-lg">
           {product.name}

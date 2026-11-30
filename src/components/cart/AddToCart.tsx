@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { type CatalogProduct, formatPrice } from "@/data/site";
+import { type CatalogProduct, finalPrice, formatPrice } from "@/data/site";
 import { addToCart } from "@/lib/cart";
 
 /**
@@ -24,6 +24,7 @@ const tones = {
     selected: "bg-white text-leaf shadow-[0_1px_3px_rgba(68,88,84,0.18)]",
     idle: "text-muted hover:text-leaf",
     price: "text-leaf",
+    sale: "text-terciopelo",
     detail: "text-muted",
     button: "bg-leaf text-white hover:bg-leaf-deep",
     buttonAdded: "bg-sage-ink text-white",
@@ -33,6 +34,7 @@ const tones = {
     selected: "bg-lavender text-leaf-deep shadow-sm",
     idle: "text-white/70 hover:text-white",
     price: "text-white",
+    sale: "text-white",
     detail: "text-white/60",
     button: "bg-lavender text-leaf-deep hover:bg-white",
     buttonAdded: "bg-lavender text-leaf-deep hover:bg-white",
@@ -43,6 +45,7 @@ const tones = {
     selected: "bg-white text-leaf shadow-sm",
     idle: "text-white/75 hover:text-white",
     price: "text-white",
+    sale: "text-white",
     detail: "text-white/70",
     button: "bg-white text-leaf hover:bg-lilac",
     buttonAdded: "bg-lilac text-leaf",
@@ -64,7 +67,8 @@ export function AddToCart({ product, tone = "light", compact = false, wide = fal
   const [added, setAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const size = product.sizes[sizeIndex];
-
+  const price = finalPrice(product, size);
+  const onSale = price < size.price;
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -114,8 +118,21 @@ export function AddToCart({ product, tone = "light", compact = false, wide = fal
         className={`flex items-center justify-between gap-x-3 gap-y-2 max-sm:flex-wrap ${compact ? "mt-2" : "mt-3"}`}
       >
         <p className={`min-w-0 ${styles.price}`}>
-          <span className={`block font-semibold leading-tight tabular-nums ${compact ? "text-sm" : "text-base"}`}>
-            {formatPrice(size.price)}
+          <span
+            className={`flex flex-wrap items-baseline gap-x-2 font-semibold leading-tight tabular-nums ${
+              compact ? "text-sm" : "text-base"
+            }`}
+          >
+            {onSale && (
+              <del className={`text-sm font-normal ${styles.detail}`}>
+                <span className="sr-only">Precio anterior: </span>
+                {formatPrice(size.price)}
+              </del>
+            )}
+            <span className={onSale ? styles.sale : undefined}>
+              {onSale && <span className="sr-only">Precio con descuento: </span>}
+              {formatPrice(price)}
+            </span>
           </span>
           <span className={`block min-h-4 text-xs leading-4 ${styles.detail}`}>
             {size.detail ?? (product.sizes.length === 1 ? size.label : " ")}

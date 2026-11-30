@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { type CSSProperties, useState } from "react";
 import { AddToCart } from "@/components/cart/AddToCart";
+import { DiscountBadge } from "@/components/DiscountBadge";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { Star } from "@/components/Ornaments";
-import type { Feature } from "@/data/site";
+import { type Feature, discountPercent } from "@/data/site";
 
 type HeroProps = {
   feature: Feature;
@@ -78,12 +79,15 @@ export function Hero({ feature, festive = false }: HeroProps) {
       */}
       <div className="pointer-events-none relative px-4 pb-16 -mt-24 sm:px-6 md:mt-0 md:flex md:min-h-[calc(100svh-5rem)] md:items-center md:py-14 md:pl-[max(2rem,5vw)] md:pr-0">
         <div className="pointer-events-auto max-w-md">
-          <p
-            className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold backdrop-blur-sm ${theme.eyebrow}`}
-          >
-            {festive && <Star className="h-3 w-3" />}
-            {feature.eyebrow}
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p
+              className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold backdrop-blur-sm ${theme.eyebrow}`}
+            >
+              {festive && <Star className="h-3 w-3" />}
+              {feature.eyebrow}
+            </p>
+            <DiscountBadge percent={discountPercent(slide.product)} />
+          </div>
           {/*
             Al cambiar de foto, el bloque se vuelve a montar (key) y entra con un fundido
             corto. El alto mínimo de título y texto evita que el hero salte entre fotos.
