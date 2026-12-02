@@ -8,7 +8,7 @@ export const christmasSeason = true;
  * productos son los normales, sin descuento. Con 0 se quita la promoción de toda la
  * página. No tiene fecha de fin: hay que cambiarlo y publicar.
  */
-export const christmasDiscount: number = 10;
+export const christmasDiscount: number = 0;
 
 /**
  * Logo horizontal en los colores del manual de marca (pág. 11): blanco sobre lila o
