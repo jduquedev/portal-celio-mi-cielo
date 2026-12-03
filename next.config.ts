@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   // Wi-Fi (http://<IP del computador>:3000). Si cambia la IP, actualízala aquí.
   allowedDevOrigins: ["192.168.1.8"],
   images: {
+    // 75 es la calidad normal; 90 se usa en las fotos grandes (hero y visor de fotos).
+    qualities: [75, 90],
     remotePatterns: [
       new URL("https://celiomicieloreposteria.com/wp-content/uploads/**"),
     ],

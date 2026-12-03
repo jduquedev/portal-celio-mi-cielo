@@ -17,7 +17,7 @@ export function ChristmasProducts({ products }: ChristmasProductsProps) {
       <WaveLines phrase="sabores que conectan" className="pointer-events-none absolute -right-24 -top-16 hidden w-[34rem] opacity-70 md:block" />
       <WaveLines className="pointer-events-none absolute -bottom-20 -left-28 hidden w-[30rem] -scale-x-100 opacity-60 md:block" />
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 md:py-32">
+      <div className="relative mx-auto w-full max-w-6xl px-4 pb-24 pt-14 sm:px-6 md:pb-32 md:pt-16">
         <div className="mx-auto max-w-xl text-center">
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-leaf">
             <Star className="h-3 w-3 text-dorado" />

@@ -1,16 +1,19 @@
 import Image from "next/image";
-import { FlowerBadge } from "@/components/Ornaments";
 import { SocialIcon } from "@/components/SocialIcon";
-import { logoUrl, socialLinks } from "@/data/site";
+import { sealLogo, socialLinks } from "@/data/site";
 
 export function Footer() {
   return (
     <footer className="bg-leaf-deep text-cream">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-10 sm:px-6">
-        <div className="flex items-center gap-3">
-          <FlowerBadge className="h-12 w-12" />
-          <Image src={logoUrl} alt="Celio Mi Cielo Repostería" width={112} height={56} />
-        </div>
+        <Image
+          src={sealLogo.src}
+          alt="Celio Mi Cielo Repostería"
+          width={sealLogo.width}
+          height={sealLogo.height}
+          sizes="96px"
+          className="h-auto w-24"
+        />
         <p className="text-sm text-cream/70">Domicilios y atención a empresas</p>
         <ul className="flex flex-wrap gap-2 text-sm font-semibold">
           {socialLinks.map((link) => (

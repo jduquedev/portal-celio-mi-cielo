@@ -20,7 +20,11 @@ export const logos = {
   verde: "/logo-verde.png",
 };
 
-export const logoUrl = logos.blanco;
+/**
+ * Sello circular con la flor (manual de marca, pág. 7), en blanco. Se sacó del PDF
+ * del manual; va en el pie de página, sobre el verde oscuro.
+ */
+export const sealLogo = { src: "/logo-sello-blanco.png", width: 480, height: 530 };
 
 export type SocialLink = {
   id: "instagram" | "tiktok" | "facebook";
@@ -116,7 +120,7 @@ export const sedes: Sede[] = [
     menu: `${uploads}/2024/10/MENU-CIUDAD-JARDIN-comprimido.pdf`,
     rappi: "https://www.rappi.com.co/restaurantes/900425804-celio-mi-cielo-reposteria",
     delivers: false,
-    opens: "11:00",
+    opens: "12:00",
     closes: "20:00",
     cakePartyLastArrival: "18:30",
   },
@@ -129,7 +133,7 @@ export const sedes: Sede[] = [
     menu: `${uploads}/2024/10/MENU-AQUARELA.pdf`,
     rappi: "https://www.rappi.com.co/restaurantes/900409236-celio-mi-cielo-reposteria",
     delivers: true,
-    opens: "11:00",
+    opens: "11:30",
     closes: "19:00",
     cakePartyLastArrival: "17:30",
   },
@@ -226,10 +230,9 @@ export const products: CatalogProduct[] = [
     image: `${uploads}/2023/09/redvelvet.jpg`,
     hoverImage: "/productos/red-velvet-porcion.webp",
     category: "tortas",
-    // TODO: confirmar textos con el negocio.
     details: {
       intro:
-        "Nuestra red velvet de siempre: bizcocho rojo aterciopelado, suave y húmedo, con capas de frosting de queso crema. Equilibrada en dulce, como todas nuestras tortas.",
+        "Nuestra torta red velvet es la mezcla perfecta entre vainilla y cacao. Su color rojo la hace muy atractiva, pero es la combinación de la torta con el frosting de queso crema la que la hace perfecta.",
       highlights: [
         "Bizcocho red velvet con frosting de queso crema",
         "Horneada todos los días, sin conservantes",
@@ -244,10 +247,9 @@ export const products: CatalogProduct[] = [
     image: `${uploads}/2023/09/chocolate.jpg`,
     hoverImage: "/productos/chocolate-con-arequipe-porcion.webp",
     category: "tortas",
-    // TODO: confirmar textos con el negocio.
     details: {
       intro:
-        "Bizcocho de chocolate muy esponjoso, relleno y cubierto de arequipe. La favorita de los que aman el chocolate, sin llegar a ser empalagosa.",
+        "Suave, esponjosa y húmeda, así es nuestra torta de chocolate con el toque perfecto de arequipe, la preferida de muchos por su balance en azúcar. ¡Estamos seguros de que te encantará así no te guste el chocolate!",
       highlights: [
         "Bizcocho de chocolate con arequipe en el relleno y por encima",
         "Horneada todos los días, sin conservantes",
@@ -262,10 +264,9 @@ export const products: CatalogProduct[] = [
     image: `${uploads}/2023/09/maduro-y-queso.jpg`,
     hoverImage: "/productos/platano-maduro-porcion.webp",
     category: "tortas",
-    // TODO: confirmar textos con el negocio.
     details: {
       intro:
-        "Una torta bien nuestra: bizcocho de plátano maduro con trocitos de bocadillo y queso cuajada. El dulce del maduro y el toque salado del queso, en cada bocado.",
+        "La preferida de muchos, torta de plátano maduro, bocadillo y queso cuajada te va a sorprender con su explosión de sabores y sus pequeños bocados de bocadillo y queso cuajada. Una torta que te hará sentir como en casa.",
       highlights: [
         "Plátano maduro, bocadillo y queso cuajada",
         "Horneada todos los días, sin conservantes",
@@ -295,10 +296,9 @@ export const products: CatalogProduct[] = [
     image: "/productos/zanahoria-queso-crema.webp",
     hoverImage: "/productos/zanahoria-queso-crema-porcion.webp",
     category: "tortas",
-    // TODO: confirmar textos con el negocio.
     details: {
       intro:
-        "Bizcocho de zanahoria húmedo y aromático, en capas con frosting de queso crema. Un clásico casero que nunca falla.",
+        "De las preferidas, torta de zanahoria con nueces y frosting de queso crema, es súper equilibrada en azúcar con el toque ideal de especias y el frosting que complementa y eleva el sabor.",
       highlights: [
         "Bizcocho de zanahoria con frosting de queso crema",
         "Horneada todos los días, sin conservantes",
@@ -349,10 +349,9 @@ export const products: CatalogProduct[] = [
     name: "Brownie de Milo melcochudo",
     image: `${uploads}/2023/09/brownie.jpg`,
     category: "postres",
-    // TODO: confirmar textos con el negocio.
     details: {
       intro:
-        "Nuestro brownie con Milo: melcochudo por dentro, con esa textura que se pega un poquito al diente. Perfecto para el antojo o para regalar en caja.",
+        "Nuestro producto estrella, brownie melcochudo de Milo es todo lo que está bien en la vida. Su sabor a Milo y melcochudez te robarán el corazón. Te recomendamos calentar un poco el brownie al momento de consumirlo y acompañarlo de una bola de helado. ¡No existe una combinación más perfecta!",
       highlights: [
         "Brownie de chocolate con Milo, de textura melcochuda",
         "Horneado todos los días, sin conservantes",
@@ -379,8 +378,9 @@ export const products: CatalogProduct[] = [
   // Navidad (catálogo de temporada). Las coronas, la Torta de Pastores y el Pan de
   // jamón agrupan su versión pequeña y la grande en un solo producto.
   // Las explicaciones (intro) salen del catálogo del negocio, salvo la de la galleta
-  // de regalo, que no traía texto. TODO: confirmar con el negocio esa y el contenido
-  // de la casita y de las cajas, que se tomó de las fotos.
+  // de regalo, que no traía texto. El contenido de la galleta y de las cajas lo
+  // corrigió el negocio el 2026-12-03. TODO: confirmar el texto principal de la
+  // galleta y el contenido de la casita, que se tomó de las fotos.
   {
     id: "corona-chocolate",
     name: "Corona Navideña de Chocolate",
@@ -528,7 +528,7 @@ export const products: CatalogProduct[] = [
       intro:
         "Un detalle listo para regalar: una galleta empacada con moño y tarjeta de Feliz Navidad para dedicar.",
       highlights: [
-        "Escoge el sabor: con grageas o red velvet",
+        "Escoge el sabor: chips de chocolate blanco y grageas, o red velvet con centro de queso crema",
         "La tarjeta trae espacio para escribir Para y De",
         "El precio es por una galleta",
       ],
@@ -552,8 +552,8 @@ export const products: CatalogProduct[] = [
       intro:
         "El detalle perfecto.",
       highlights: [
-        "1 galleta red velvet, 1 galleta con grageas y 1 polvorosa",
-        "1 brownie",
+        "1 galleta red velvet mini y 1 galleta de chips de chocolate blanco y grageas",
+        "1 polvorosa de nuez y 1 brownie de Milo mini",
         "Viene en caja especial porción",
       ],
       photos: [
@@ -573,8 +573,8 @@ export const products: CatalogProduct[] = [
       intro:
         "Una selección de nuestros favoritos, perfectos para regalar, sorprender y endulzar.",
       highlights: [
-        "2 galletas con grageas y 2 galletas red velvet",
-        "1 alfajor en forma de árbol, 2 brownies y 3 polvorosas",
+        "2 galletas de chips de chocolate blanco y grageas y 2 galletas red velvet con centro de queso crema",
+        "1 alfajor en forma de árbol, 2 brownies de Milo y 3 polvorosas de nuez",
         "Viene en caja especial mediana",
       ],
       photos: [
@@ -594,8 +594,8 @@ export const products: CatalogProduct[] = [
       intro:
         "Una selección de nuestros favoritos, perfectos para regalar, sorprender y endulzar.",
       highlights: [
-        "4 brownies y 2 alfajores, uno en forma de estrella y otro de árbol",
-        "3 galletas con chips de chocolate y 2 galletas red velvet",
+        "4 brownies de Milo mini y 2 alfajores, uno en forma de estrella y otro de árbol",
+        "3 galletas con chips de chocolate semiamargo y 2 galletas red velvet con centro de queso crema",
         "Viene en caja especial mediana",
       ],
       photos: [
@@ -615,8 +615,8 @@ export const products: CatalogProduct[] = [
       intro:
         "Una selección de nuestros favoritos, perfectos para regalar, sorprender y endulzar.",
       highlights: [
-        "2 galletas con chips de chocolate, 2 galletas red velvet y 4 polvorosas",
-        "2 alfajores, uno en forma de árbol y otro de estrella, y 1 brownie grande",
+        "2 galletas con chips de chocolate semiamargo, 2 galletas red velvet con centro de queso crema y 4 polvorosas de nuez",
+        "2 alfajores, uno en forma de árbol y otro de estrella, y 1 brownie de Milo",
         "Viene en caja especial de Navidad",
       ],
       photos: [
@@ -720,7 +720,7 @@ export const christmasFeature: Feature = {
   // En escritorio ocupan el lado derecho y se difuminan hacia el rojo por la izquierda.
   slides: [
     {
-      src: "/navidad/hero/torta-de-pastores.webp",
+      src: "/navidad/hero/torta-de-pastores.jpg",
       background: "149 1 6",
       alt: "Torta de Pastores en forma de corona, con brevas y frutas confitadas",
       title: "Torta de Pastores",
@@ -729,7 +729,7 @@ export const christmasFeature: Feature = {
       product: getProduct("torta-de-pastores"),
     },
     {
-      src: "/navidad/hero/corona-red-velvet.webp",
+      src: "/navidad/hero/corona-red-velvet.jpg",
       background: "129 1 4",
       alt: "Corona navideña red velvet con frosting de queso crema y moño rojo",
       title: "Corona Red Velvet",
@@ -737,7 +737,7 @@ export const christmasFeature: Feature = {
       product: getProduct("corona-red-velvet"),
     },
     {
-      src: "/navidad/hero/corona-chocolate.webp",
+      src: "/navidad/hero/corona-chocolate.jpg",
       background: "163 1 6",
       alt: "Corona navideña de chocolate con ganache y moño rojo",
       title: "Corona de Chocolate",
@@ -746,7 +746,7 @@ export const christmasFeature: Feature = {
       product: getProduct("corona-chocolate"),
     },
     {
-      src: "/navidad/hero/tiramisu-consciente.webp",
+      src: "/navidad/hero/tiramisu-consciente.jpg",
       background: "189 5 8",
       alt: "Tiramisú con un árbol de Navidad dibujado en cacao",
       title: "Tiramisú Consciente",

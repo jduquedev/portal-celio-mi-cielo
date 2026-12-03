@@ -116,7 +116,16 @@ export function HeroCarousel({ slides, festive = false, className, onSlideChange
                     src={slide.src}
                     alt={slide.alt}
                     fill
-                    sizes={slide.fullBleed ? "(min-width: 768px) 80vw, 100vw" : "(min-width: 768px) 70vw, 100vw"}
+                    // Ancho real en pantalla: en Navidad la foto ocupa desde el 8 % del hero.
+                    sizes={
+                      slide.fullBleed
+                        ? "(min-width: 768px) 80vw, 100vw"
+                        : festive
+                          ? "(min-width: 768px) 92vw, 100vw"
+                          : "(min-width: 768px) 70vw, 100vw"
+                    }
+                    // Fotos grandes: calidad más alta para que se vean nítidas.
+                    quality={90}
                     preload={i === 0}
                     // Todas cargan desde el inicio para que ningún cambio muestre un hueco
                     // (y la primera es la imagen principal de la página).

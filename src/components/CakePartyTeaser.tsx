@@ -28,7 +28,7 @@ export function CakePartyTeaser() {
             Decora mi torta
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-8 text-leaf/85">
-            Ven con tu gente y decora tu propia mini torta. Nosotros ponemos todo; tú pones la
+            Ven a celebrar decorando tu propia mini torta. Nosotros ponemos todo; tú pones la
             creatividad.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">

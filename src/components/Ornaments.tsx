@@ -22,17 +22,6 @@ export function Flower({ className }: OrnamentProps) {
   );
 }
 
-/** Disco lavanda con la flor, para acompañar el logo. */
-export function FlowerBadge({ className }: OrnamentProps) {
-  return (
-    <span
-      className={`flex items-center justify-center rounded-full bg-lavender text-white ${className ?? ""}`}
-    >
-      <Flower className="h-2/3 w-2/3" />
-    </span>
-  );
-}
-
 /** Rama de pino en línea fina: adorno navideño del hero. */
 export function PineSprig({ className }: OrnamentProps) {
   const needles = [18, 34, 50, 66, 82, 98, 114, 130];
