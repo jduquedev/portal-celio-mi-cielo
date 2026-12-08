@@ -34,6 +34,8 @@
 - [ ] Fuentes de la marca: Neulis (títulos) e Intro (textos), con su licencia web.
       Hoy se usan Jost (por Neulis) y Figtree (por Intro), las alternativas gratuitas más parecidas.
 - [ ] Fotos originales: productos, Torta de Pastores con fondo neutro, local.
+- [x] Fotos de las sedes (Aquarela y La Leyenda) para la sección Sedes.
+- [ ] Fotos de la caja cerrada: galleta de regalo, Caja Mini, Mediana y Celio Especial.
 
 ## Pendientes técnicos
 - [ ] Copiar las imágenes al proyecto (hoy se cargan desde el WordPress actual).

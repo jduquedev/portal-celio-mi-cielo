@@ -77,6 +77,11 @@ export type Sede = {
   closes: string;
   /** Hora máxima recomendada para llegar a un Cake Party. */
   cakePartyLastArrival: string;
+  /**
+   * Foto vertical del local (en /public/sedes). Se muestra en 3:4; `focus` es la altura
+   * del recorte (0% = arriba, 100% = abajo). Sin foto, la tarjeta se muestra solo con texto.
+   */
+  photo?: { src: string; alt: string; focus: string };
 };
 
 /** "18:30" → minutos desde la medianoche. */
@@ -123,6 +128,11 @@ export const sedes: Sede[] = [
     opens: "12:00",
     closes: "20:00",
     cakePartyLastArrival: "18:30",
+    photo: {
+      src: "/sedes/la-leyenda.webp",
+      alt: "Fachada de Celio mi Cielo en La Leyenda Mall, con el letrero lila y mesas afuera",
+      focus: "45%",
+    },
   },
   {
     name: "Aquarela",
@@ -136,6 +146,11 @@ export const sedes: Sede[] = [
     opens: "11:30",
     closes: "19:00",
     cakePartyLastArrival: "17:30",
+    photo: {
+      src: "/sedes/aquarela.webp",
+      alt: "Mostrador de Celio mi Cielo en el centro comercial Aquarela, con el letrero lila de la marca",
+      focus: "0%",
+    },
   },
 ];
 

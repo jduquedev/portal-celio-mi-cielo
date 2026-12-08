@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { formatHour, sedes, whatsappLink } from "@/data/site";
 
 export function Sedes() {
@@ -12,7 +13,24 @@ export function Sedes() {
 
       <ul className="mt-12 grid gap-6 md:grid-cols-2">
         {sedes.map((sede) => (
-          <li key={sede.name} className="rounded-t-[10rem] rounded-b-3xl bg-lilac px-8 pb-8 pt-16 text-center">
+          <li
+            key={sede.name}
+            className={`overflow-hidden bg-lilac px-8 pb-8 text-center ${
+              sede.photo ? "rounded-3xl" : "rounded-t-[10rem] rounded-b-3xl pt-16"
+            }`}
+          >
+            {sede.photo && (
+              <div className="relative -mx-8 mb-7 aspect-[3/4]">
+                <Image
+                  src={sede.photo.src}
+                  alt={sede.photo.alt}
+                  fill
+                  sizes="(min-width: 768px) 34rem, 100vw"
+                  className="object-cover"
+                  style={{ objectPosition: `center ${sede.photo.focus}` }}
+                />
+              </div>
+            )}
             <h3 className="font-display text-2xl text-leaf">{sede.name}</h3>
             <p className="mt-3 text-sm leading-6 text-muted">
               {sede.place}
