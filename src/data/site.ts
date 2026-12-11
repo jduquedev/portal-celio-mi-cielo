@@ -129,9 +129,9 @@ export const sedes: Sede[] = [
     closes: "20:00",
     cakePartyLastArrival: "18:30",
     photo: {
-      src: "/sedes/la-leyenda.webp",
+      src: "/sedes/la-leyenda-fachada.webp",
       alt: "Fachada de Celio mi Cielo en La Leyenda Mall, con el letrero lila y mesas afuera",
-      focus: "45%",
+      focus: "0%",
     },
   },
   {
@@ -147,7 +147,7 @@ export const sedes: Sede[] = [
     closes: "19:00",
     cakePartyLastArrival: "17:30",
     photo: {
-      src: "/sedes/aquarela.webp",
+      src: "/sedes/aquarela-local.webp",
       alt: "Mostrador de Celio mi Cielo en el centro comercial Aquarela, con el letrero lila de la marca",
       focus: "0%",
     },
